@@ -14,12 +14,34 @@
   fun provideAuthApi() : AuthApi = 
     Retrofit.Builder().baseUrl("https://github.com")
       .client(OkHttpClient()) // OkHttpClient : Interceptor 추가(LoggingInterceptor)
-      .addCallAdapterFactory(RxJava2CallAdapterFactory.createAsync()) // default call apdater 를 RxJava Call adapter 를 통해 받도록 추가한다.
-      .addConverterFactory(GsonConverterFactory.create()) // object 를 serialize/deserialize 하기 위한 것으로 Gson 타입으로 변환한다.
+      // default call apdater 를 RxJava Call adapter 를 통해 받도록 추가한다.
+      .addCallAdapterFactory(RxJava2CallAdapterFactory.createAsync()) 
+      // object 를 serialize/deserialize 하기 위한 것으로 Gson 타입으로 변환한다.
+      .addConverterFactory(GsonConverterFactory.create()) 
       .build()
-      .create(AuthApi::class.java)
+      ._create(AuthApi::class.java)_
   ```
+3. Interceptor 추가  
+  client(varargs) 함수는 여러 interceptor를 추가가능하도록 한다.
+  ```
+   .client(provideAuthInterceptor(context),...)
+         
+   private fun provideAuthInterceptor(context : Context) : AuthInterceptor 
+       = AuthInterceptor(context.applicationContext)
 
-3. 소스 구조   
+   internal class AuthInterceptor(context : Context) : Interceptor {
+     override fun intercept(chain: Interceptor.Chain) : Response
+       = with(chain){
+           val newRequest = chain.newRequest().run{
+             addHeader(...)
+             build()
+           }
+           proceed(newRequest) //chain 내의 request 를 재생성
+       }
+   }
+   
+  ``` 
+ 
+4. 소스 구조   
   Api/Model : 주고받기 위한 data class
   Api : View 에서 호출 가능한 api
