@@ -14,12 +14,12 @@ Activity/Fragment 의 lifecycle 에 맞게 어떤 작업을 수행해야 할때 
   ```
   2. Event/State 에 따라서 동작하는 코드를 Observer에 구현한다.
   ```
-    class AutoClearedDisposable(_private val lifecycleOwner : AppCompatActivity_, ...) : LifecycleObserver {
+    class AutoClearedDisposable(private val lifecycleOwner : AppCompatActivity, ...) : LifecycleObserver {
       fun add(disposable : Disposable) {
-        _check(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.INITIALIZED))_
+        check(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.INITIALIZED))
         ...
       }
-      _@OnLifecycleEvent(Lifecycle.Event.ON_STOP)_
+      @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
       fun actionOnStop(){
         ...
       }
@@ -31,7 +31,7 @@ Activity/Fragment 의 lifecycle 에 맞게 어떤 작업을 수행해야 할때 
     class SignInActivity : AppCompatActivity() {
       private val lifecycleObserver : AutoClearedDisposable(this)
       override fun onCreate(...){
-        _lifecycle += lifecycleObserver_
+        lifecycle += lifecycleObserver
       }
     }
   ```
