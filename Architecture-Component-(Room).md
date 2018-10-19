@@ -1,4 +1,17 @@
-RoomDatabse 의 구성요소는 4가지이다.
+RoomDatabse 의 사용을 위해서는 dependency 라이브러리와 이를 구현하는 4가지 항목을 알고 있어야 함
+
+```
+    // Room Database
+    // https://mvnrepository.com/artifact/android.arch.persistence.room/runtime
+    implementation 'android.arch.persistence.room:runtime:1.1.1'
+    // rxjava2 for room
+    // https://mvnrepository.com/artifact/android.arch.persistence.room/rxjava2
+    implementation 'android.arch.persistence.room:rxjava2:1.1.1'
+    // anotation compiler
+    annotationProcessor 'android.arch.persistence.room:compiler:1.1.1'
+    kapt 'android.arch.persistence.room:compiler:1.1.1'
+```
+
 # Entity
  DB 화일에 저장되는 하나의 테이블에 대응된다.
 ```
@@ -45,3 +58,5 @@ private var instance : roomDatabase? = null
 fun provideDatabase(context : Context) : roomDatabase
   = instance ?: Room.databaseBuilder(context.applicationContext, roomDatabase::class.java, "myDB").build()
 ```
+
+- Dao 객체에 Flowable 를 사용하는 경우에는 변경사항이 발생할 때마다 이를 받아 처리할 수 있게된다.
