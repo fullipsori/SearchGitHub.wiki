@@ -19,6 +19,26 @@ interface DaggerComponent {
 }
 ```
 
+ Android Support Injecting 모듈을 사용시에는 다음과 같이 변경한다.
+```
+ @Component(modules = arrayOf(providerModule::class, AndroidSupportInjectionModule::class,..)
+ interface DaggerComponent : AndroidInjector<SearchGitHubApp> {
+    @Component.Builder
+    interface Builder{
+     @BindInstance
+     fun bindApplication(app: Application) : Builder
+     fun build() : DaggerComponent
+    }
+    //don't need inject
+ }
+
+ class SearchGitHub : DaggerApplication() {
+   override fun applicationInjector(): AndroidInjector<out DaggerApplication> {
+     return DaggerAppComponent.builder().bindApplication(this).build()
+   }
+ }
+```
+
 # Module
 객체를 제공하는 모듈이다
 ```
@@ -30,6 +50,18 @@ class provideModule {
   }
 }
 ```
+
+Activity 를 제공하는 경우는 다음 스텝으로 진행한다.
+  - @Component(modules = arrayOf(...,ActivityBinder::class)
+  - ActivityBinder 추상 class 생성
+    ```
+    @Module
+    abstract class ActivityBinder {
+      @ContributesAndroidInjector
+      abstract fun bindSignInActivity() : SignInActivity
+      ...
+    }
+    ```
 
 # 객체를 제공받는 객체
 ```
