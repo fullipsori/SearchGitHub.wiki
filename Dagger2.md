@@ -51,22 +51,32 @@ class provideModule {
 }
 ```
 
-Activity 를 제공하는 경우는 다음 스텝으로 진행한다.
+# 객체를 주입 받는 Class
+ 객체를 주입받는 클래스또한 Graph에 포함되어야 한다.
+ 하기 ActivityBinder 추상 클래스가 그 역할을 한다.
+
   - @Component(modules = arrayOf(...,ActivityBinder::class)
   - ActivityBinder 추상 class 생성
     ```
     @Module
     abstract class ActivityBinder {
-      @ContributesAndroidInjector
+      @ContributesAndroidInjector (modules = arrayOf(provideModle::class))
       abstract fun bindSignInActivity() : SignInActivity
       ...
     }
     ```
+  - 특정 Activity 전용의 주입 모듈의 경우에는 @ContributesAndroidInjector (modules = arrayOf(provideModule::class)) 에 넣고 다음과 같이 class 를 추가한다.
+    ```
+    @Module
+    class provideModule {
+      @Provides
+      fun provideService() : injectObject
+    }
+    ```
 
-# 객체를 제공받는 객체
-```
-class serviceModule {
-  @Inject
-  fun funtion(burger : Burger) = burger.xxx
-}
-```
+  - Activity 는 DaggerAppCompatActivity() 를 상속해야한다.
+   ```
+   class SignInActivity : DaggerAppcompatActivity() {
+     @Inject val : injectObject
+   }
+   ```
