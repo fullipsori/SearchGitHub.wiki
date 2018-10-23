@@ -26,9 +26,9 @@
   - observer pattern 들을 이용해서 view 와 viewModel 간에 rx 형식으로 연결시켜주는게 좋다.
    ``` 
      class SignInViewModel(val auth : AuthApi, val authTokenProvider : AuthTokenProvider) : ViewModel() {
-       // subscribe 시점 이전의 가장 메세지부터 받기를 원할시
+       // subscribe 시점 이전의 가장 최신 메세지부터 받기를 원할시
        val behaviorSubject : BehaviorSubject<T> = BehaviorSubject.create()
-       // subscribe 시점 부터의 메세지를 받길ㄹ 원할시 
+       // subscribe 시점 부터의 메세지를 받길 원할시 
        val publishSubject : publishSubject<T> = PublishSubject.create() 
        
        fun loadAuth() = authApi.getAccessToken(...)
