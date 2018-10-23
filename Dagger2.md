@@ -76,7 +76,7 @@ class provideModule {
     }
     ```
 
-  - Activity 는 DaggerAppCompatActivity() 를 상속해야한다.
+  - 주입받을 Activity 는 DaggerAppCompatActivity() 를 상속해야한다.
    ```
    class SignInActivity : DaggerAppcompatActivity() {
      @Inject val : injectObject
