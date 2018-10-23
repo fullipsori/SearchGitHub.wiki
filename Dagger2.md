@@ -57,6 +57,8 @@ class provideModule {
 
   - @Component(modules = arrayOf(...,ActivityBinder::class)
   - ActivityBinder 추상 class 생성
+  - @ContributesAndroidInjector :  주입 타겟이 되는 클래스들
+
     ```
     @Module
     abstract class ActivityBinder {
