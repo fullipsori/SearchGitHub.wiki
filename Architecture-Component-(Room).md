@@ -1,4 +1,4 @@
-RoomDatabse 의 사용을 위해서는 dependency 라이브러리와 이를 구현하는 4가지 항목을 알고 있어야 함
+RoomDatabse 사용을 위한 dependencies
 
 ```
     // Room Database
@@ -8,7 +8,6 @@ RoomDatabse 의 사용을 위해서는 dependency 라이브러리와 이를 구�
     // https://mvnrepository.com/artifact/android.arch.persistence.room/rxjava2
     implementation 'android.arch.persistence.room:rxjava2:1.1.1'
     // anotation compiler
-    annotationProcessor 'android.arch.persistence.room:compiler:1.1.1'
     kapt 'android.arch.persistence.room:compiler:1.1.1'
 ```
 
